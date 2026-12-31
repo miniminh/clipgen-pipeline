@@ -1,0 +1,162 @@
+[
+  {
+    "index": 0,
+    "prompt": "Wide cinematic shot of a red fox trotting through fresh snow in a pine forest at dawn, soft golden light filtering through trees, slow camera push.",
+    "generationId": "ae0e994b-11e8-4779-8443-3ff68c936daa",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/ae0e994b-11e8-4779-8443-3ff68c936daa.mp4",
+    "file": "out/clip_0000.mp4",
+    "bytes": 607352
+  },
+  {
+    "index": 1,
+    "prompt": "Side tracking shot of a red fox running through fresh snow in a pine forest, snow kicking up, shallow depth of field, morning light.",
+    "generationId": "98099d08-67e0-4161-98ac-a69d2ca1d01d",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/98099d08-67e0-4161-98ac-a69d2ca1d01d.mp4",
+    "file": "out/clip_0001.mp4",
+    "bytes": 712505
+  },
+  {
+    "index": 2,
+    "prompt": "Close-up of a red fox in a snowy pine forest, frost on its fur, bright amber eyes, soft dawn light, cinematic shallow focus.",
+    "generationId": "066cb22b-7aec-4795-a933-36fb5dd31f99",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/066cb22b-7aec-4795-a933-36fb5dd31f99.mp4",
+    "file": "out/clip_0002.mp4",
+    "bytes": 277746
+  },
+  {
+    "index": 3,
+    "prompt": "Rear view of a red fox walking away into a misty snowy pine forest at sunrise, long shadows, wide cinematic composition.",
+    "generationId": "8f1759d3-6760-49f1-8e34-0c6f83d3f29f",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/8f1759d3-6760-49f1-8e34-0c6f83d3f29f.mp4",
+    "file": "out/clip_0003.mp4",
+    "bytes": 293629
+  },
+  {
+    "index": 4,
+    "prompt": "Wide shot of a wooden sailboat gliding across a calm turquoise sea at sunset, warm golden sky, gentle waves, cinematic.",
+    "generationId": "52b5c2a3-3f6c-44ef-9fae-d7604683310a",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/52b5c2a3-3f6c-44ef-9fae-d7604683310a.mp4",
+    "file": "out/clip_0004.mp4",
+    "bytes": 497239
+  },
+  {
+    "index": 5,
+    "prompt": "Close-up of a wooden sailboat bow cutting through sparkling turquoise water, sunset reflections, slow motion spray.",
+    "generationId": "e8256b06-9b24-4876-8f74-53d3e1e59b41",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/e8256b06-9b24-4876-8f74-53d3e1e59b41.mp4",
+    "file": "out/clip_0005.mp4",
+    "bytes": 609422
+  },
+  {
+    "index": 6,
+    "prompt": "Aerial top-down shot of a wooden sailboat on clear turquoise sea near a rocky island, long sunset shadows, cinematic.",
+    "generationId": "e8eeace0-94e4-48bf-afb1-a7865144646a",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/e8eeace0-94e4-48bf-afb1-a7865144646a.mp4",
+    "file": "out/clip_0006.mp4",
+    "bytes": 339109
+  },
+  {
+    "index": 7,
+    "prompt": "Medium shot of two friends on the deck of a wooden sailboat laughing at sunset, warm backlight, ocean horizon behind them.",
+    "generationId": "69ecb1f7-85a7-4734-8234-4a8ec66c0b52",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/69ecb1f7-85a7-4734-8234-4a8ec66c0b52.mp4",
+    "file": "out/clip_0007.mp4",
+    "bytes": 465263
+  },
+  {
+    "index": 8,
+    "prompt": "Wide shot of a neon-lit Tokyo alley at night in the rain, wet reflective pavement, glowing signs, slow dolly forward.",
+    "generationId": "2c51a883-2a96-4fa1-8cb1-870e4b0f8c9a",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/2c51a883-2a96-4fa1-8cb1-870e4b0f8c9a.mp4",
+    "file": "out/clip_0008.mp4",
+    "bytes": 555785
+  },
+  {
+    "index": 9,
+    "prompt": "Medium shot of a person in a yellow raincoat walking through a neon-lit Tokyo alley at night, reflections in puddles.",
+    "generationId": "7b71260b-0c46-461e-8446-ccfc2c644955",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/7b71260b-0c46-461e-8446-ccfc2c644955.mp4",
+    "file": "out/clip_0009.mp4",
+    "bytes": 479275
+  },
+  {
+    "index": 10,
+    "prompt": "Close-up of rain drops hitting a puddle reflecting pink and blue neon signs in a Tokyo alley at night, cinematic macro.",
+    "generationId": "35f0ccb8-2362-4744-b986-37759d5e73ee",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/35f0ccb8-2362-4744-b986-37759d5e73ee.mp4",
+    "file": "out/clip_0010.mp4",
+    "bytes": 414360
+  },
+  {
+    "index": 11,
+    "prompt": "Wide shot of a busy Tokyo crosswalk at night in the rain, neon signs and umbrellas, reflections on wet asphalt, slow motion.",
+    "generationId": "2bd6c0d8-7520-445d-aa24-922527d90fc0",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/2bd6c0d8-7520-445d-aa24-922527d90fc0.mp4",
+    "file": "out/clip_0011.mp4",
+    "bytes": 664896
+  },
+  {
+    "index": 12,
+    "prompt": "Wide shot of a misty green mountain valley at sunrise, layers of hills fading into soft pink sky, slow aerial drift.",
+    "generationId": "3ce49f43-7c1e-4ff5-a440-5731792818f0",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/3ce49f43-7c1e-4ff5-a440-5731792818f0.mp4",
+    "file": "out/clip_0012.mp4",
+    "bytes": 205575
+  },
+  {
+    "index": 13,
+    "prompt": "Aerial drone shot rising over a misty pine forest valley with a winding river, golden sunrise light, cinematic.",
+    "generationId": "a868ca4f-608b-4905-9bbd-05b4cd5fbfc1",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/a868ca4f-608b-4905-9bbd-05b4cd5fbfc1.mp4",
+    "file": "out/clip_0013.mp4",
+    "bytes": 409650
+  },
+  {
+    "index": 14,
+    "prompt": "Close-up of dew drops on wildflowers in a misty mountain meadow at sunrise, soft bokeh, gentle breeze.",
+    "generationId": "fb9d380a-dea5-4482-8c63-9288cdb06b8f",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/fb9d380a-dea5-4482-8c63-9288cdb06b8f.mp4",
+    "file": "out/clip_0014.mp4",
+    "bytes": 277010
+  },
+  {
+    "index": 15,
+    "prompt": "Medium shot of a hiker standing on a rocky mountain ridge overlooking a misty valley at sunrise, backpack, golden light.",
+    "generationId": "603a5260-d2e8-4d02-bc82-5a4966fa6fe4",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/603a5260-d2e8-4d02-bc82-5a4966fa6fe4.mp4",
+    "file": "out/clip_0015.mp4",
+    "bytes": 259484
+  },
+  {
+    "index": 16,
+    "prompt": "Wide shot of a cozy wooden cabin in a snowy forest at dusk, warm glowing windows, smoke from chimney, gentle snowfall.",
+    "generationId": "c04f6e40-bceb-4195-8c76-a0ebc5d4cfaf",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/c04f6e40-bceb-4195-8c76-a0ebc5d4cfaf.mp4",
+    "file": "out/clip_0016.mp4",
+    "bytes": 153539
+  },
+  {
+    "index": 17,
+    "prompt": "Interior shot of a cozy wooden cabin with a crackling fireplace, warm lamp light, snow falling outside the window.",
+    "generationId": "5a08ee88-093d-4d1a-a099-4a63b2cae0f0",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/5a08ee88-093d-4d1a-a099-4a63b2cae0f0.mp4",
+    "file": "out/clip_0017.mp4",
+    "bytes": 185289
+  },
+  {
+    "index": 18,
+    "prompt": "Close-up of a steaming mug of hot cocoa on a wooden table by a snowy cabin window, warm firelight bokeh.",
+    "generationId": "7e9cbcdd-f464-415d-b8ef-f199d314d367",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/7e9cbcdd-f464-415d-b8ef-f199d314d367.mp4",
+    "file": "out/clip_0018.mp4",
+    "bytes": 168348
+  },
+  {
+    "index": 19,
+    "prompt": "Wide shot of a snow-covered pine forest at twilight with a small glowing cabin in the distance, soft blue hour light.",
+    "generationId": "ee703c80-0cb6-4304-b74e-3665d8dd5458",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/401b1e08-7e04-496b-9c7c-c89efea163e5/ee703c80-0cb6-4304-b74e-3665d8dd5458.mp4",
+    "file": "out/clip_0019.mp4",
+    "bytes": 146580
+  }
+]

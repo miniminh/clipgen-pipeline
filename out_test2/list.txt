@@ -1,0 +1,4 @@
+file '/tmp/clipgen-pipeline/out_test2/clip_0000.mp4'
+file '/tmp/clipgen-pipeline/out_test2/clip_0001.mp4'
+file '/tmp/clipgen-pipeline/out_test2/clip_0002.mp4'
+file '/tmp/clipgen-pipeline/out_test2/clip_0003.mp4'
