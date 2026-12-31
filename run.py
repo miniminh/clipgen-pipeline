@@ -2,7 +2,9 @@ import base64
 import concurrent.futures
 import json
 import os
+import re
 import sys
+import threading
 import time
 import uuid
 from pathlib import Path
@@ -17,6 +19,21 @@ OUT = Path("out")
 VIDEO_RATE_PER_SEC = 3
 DURATION = 4
 EXPECTED_CREDITS = 12
+RATE_INTERVAL = float(os.environ.get("RATE_INTERVAL", "0") or "0")
+_rate_lock = threading.Lock()
+_last_gen_time = 0.0
+
+
+def pace_generate():
+    """Space out generate submissions to avoid upstream Replicate 429s."""
+    global _last_gen_time
+    if RATE_INTERVAL <= 0:
+        return
+    with _rate_lock:
+        wait = RATE_INTERVAL - (time.time() - _last_gen_time)
+        if wait > 0:
+            time.sleep(wait)
+        _last_gen_time = time.time()
 
 
 def headers(token):
@@ -158,7 +175,7 @@ def download(url, path):
 
 def run_one(idx, prompt, token, timeout_s=1200):
     last_err = None
-    for attempt in range(1, 5):
+    for attempt in range(1, 13):
         fp = uuid.uuid4().hex[:16]
         try:
             st, j, raw = start_free_video(token, fp)
@@ -171,6 +188,7 @@ def run_one(idx, prompt, token, timeout_s=1200):
             # US runner should be eligible; brief backoff
             time.sleep(2)
             continue
+        pace_generate()
         try:
             st, raw = generate(token, prompt, fp)
         except Exception as e:
@@ -179,8 +197,13 @@ def run_one(idx, prompt, token, timeout_s=1200):
             continue
         if st != 200:
             last_err = f"gen {st} {raw}"
-            # 409 / 400 can be transient settings/credit issues; retry with a new fp
-            time.sleep(2)
+            # Upstream 502/429: respect retry_after, otherwise backoff briefly.
+            sleep_s = 3
+            if "throttled" in raw or "429" in raw or "rate limit" in raw:
+                m = re.search(r"retry_after\D{0,12}(\d+)", raw)
+                sleep_s = (int(m.group(1)) + 2) if m else 8
+                print(f"[{idx}] throttled; sleeping {sleep_s}s", flush=True)
+            time.sleep(sleep_s)
             continue
         try:
             gid = json.loads(raw)["generationId"]
