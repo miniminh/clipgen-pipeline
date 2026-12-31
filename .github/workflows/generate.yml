@@ -1,0 +1,46 @@
+name: generate
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: "batch id"
+        required: true
+        type: string
+      prompts_b64:
+        description: "base64(JSON array of prompt strings)"
+        required: true
+        type: string
+      concurrency:
+        description: "parallel generations"
+        default: "8"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install requests
+      - name: Generate
+        env:
+          JOB_ID: ${{ inputs.job_id }}
+          PROMPTS_B64: ${{ inputs.prompts_b64 }}
+          CONCURRENCY: ${{ inputs.concurrency }}
+        run: python3 run.py
+      - name: Upload clips
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clips-${{ inputs.job_id }}
+          path: out/
+          retention-days: 1
+          if-no-files-found: warn
