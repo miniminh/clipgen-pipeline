@@ -1,0 +1,18 @@
+[
+  {
+    "index": 0,
+    "prompt": "A cinematic 4 second shot of a red fox running through fresh snow in a pine forest, low angle tracking shot, soft morning light.",
+    "generationId": "b1138e85-2aea-4c04-aec6-9f6c54d7a8cc",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/6f457244-4fcd-4c02-a72c-aa15a34d7c43/b1138e85-2aea-4c04-aec6-9f6c54d7a8cc.mp4",
+    "file": "out/clip_0000.mp4",
+    "bytes": 505332
+  },
+  {
+    "index": 1,
+    "prompt": "A slow aerial drone shot over turquoise ocean waves breaking on a white sand beach at sunrise, cinematic, 4 seconds.",
+    "generationId": "6b9caff4-51da-40ef-b0bb-e9b5af16723d",
+    "url": "https://ltqwkmhsfdqaaivuhexf.supabase.co/storage/v1/object/public/generations/6f457244-4fcd-4c02-a72c-aa15a34d7c43/6b9caff4-51da-40ef-b0bb-e9b5af16723d.mp4",
+    "file": "out/clip_0001.mp4",
+    "bytes": 397866
+  }
+]

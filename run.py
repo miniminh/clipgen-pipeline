@@ -229,7 +229,8 @@ def main():
     concurrency = int(os.environ.get("CONCURRENCY", "8"))
     prompts_b64 = os.environ.get("PROMPTS_B64", "").strip()
     if prompts_b64:
-        prompts = json.loads(base64.b64decode(prompts_b64).decode("utf-8"))
+        prompts_b64 = prompts_b64 + "=" * (-len(prompts_b64) % 4)
+        prompts = json.loads(base64.urlsafe_b64decode(prompts_b64).decode("utf-8"))
     else:
         prompts = json.loads(Path("prompts.json").read_text())
     n = len(prompts)
