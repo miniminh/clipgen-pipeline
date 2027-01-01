@@ -23,6 +23,8 @@ on:
         default: ""
       refresh_token:
         default: ""
+      drop:
+        default: ""
 
 jobs:
   probe:
@@ -46,4 +48,5 @@ jobs:
           PROMPT: ${{ inputs.prompt }}
           TOKEN: ${{ inputs.token }}
           REFRESH_TOKEN: ${{ inputs.refresh_token }}
+          DROP: ${{ inputs.drop }}
         run: python3 probe.py

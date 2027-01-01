@@ -94,6 +94,8 @@ def main():
         "fingerprint": fp,
     }
     body.update(extra)
+    for k in [x.strip() for x in os.environ.get("DROP", "").split(",") if x.strip()]:
+        body.pop(k, None)
     print("BODY", json.dumps(body), flush=True)
     gr = requests.post(BASE + "/functions/v1/generate-video", headers=h, json=body, timeout=60)
     print("gen", gr.status_code, gr.text[:1500], flush=True)
