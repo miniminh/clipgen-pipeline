@@ -10,27 +10,50 @@ def headers(token):
 
 
 def main():
-    r = requests.post(BASE + "/auth/v1/signup", headers={"apikey": KEY, "Content-Type": "application/json"}, json={}, timeout=30)
-    j = r.json()
-    tok = j["access_token"]
-    uid = j["user"]["id"]
-    print("uid", uid, flush=True)
-    h = headers(tok)
+    token = os.environ.get("TOKEN", "").strip()
+    refresh = os.environ.get("REFRESH_TOKEN", "").strip()
+    if refresh:
+        rr = requests.post(BASE + "/auth/v1/token", headers={"apikey": KEY, "Content-Type": "application/json"}, params={"grant_type": "refresh_token"}, json={"refresh_token": refresh}, timeout=30)
+        print("refresh", rr.status_code, flush=True)
+        if rr.status_code == 200:
+            rj = rr.json()
+            token = rj["access_token"]
+            refresh = rj.get("refresh_token", refresh)
+
+    if token:
+        ur = requests.get(BASE + "/auth/v1/user", headers=headers(token), timeout=20)
+        print("user", ur.status_code, ur.text[:200], flush=True)
+        if ur.status_code != 200:
+            token = ""
+    if not token:
+        r = requests.post(BASE + "/auth/v1/signup", headers={"apikey": KEY, "Content-Type": "application/json"}, json={}, timeout=30)
+        j = r.json()
+        token = j["access_token"]
+        uid = j["user"]["id"]
+        print("anon signup uid", uid, flush=True)
+    else:
+        try:
+            uid = ur.json()["id"]
+        except Exception:
+            uid = None
+    if refresh:
+        print("REFRESH_OUT", refresh, flush=True)
+    h = headers(token)
 
     # Profile
     pr = requests.get(BASE + "/rest/v1/profiles", headers=h, params={"id": "eq." + uid, "select": "*"}, timeout=20)
-    print("profile0", pr.status_code, pr.text[:400], flush=True)
+    print("profile0", pr.status_code, pr.text[:600], flush=True)
 
     nclaims = int(os.environ.get("CLAIMS", "4"))
     for i in range(nclaims):
-        fp = uuid.uuid4().hex
+        fp = uuid.uuid4().hex[:16]
         cr = requests.post(BASE + "/functions/v1/claim-initial-credits", headers=h, json={"platform": "android", "deviceFingerprint": fp, "supportsFreeVideo": False}, timeout=25)
         print("claim", i, cr.status_code, cr.text[:160], flush=True)
 
-    # Reviewer / subscription claims
-    for fn in ["claim-reviewer-access", "claim-subscription"]:
-        rr = requests.post(BASE + "/functions/v1/" + fn, headers=h, json={}, timeout=25)
-        print(fn, rr.status_code, rr.text[:300], flush=True)
+    if os.environ.get("CLAIM_REVIEW", "1") == "1":
+        for fn in ["claim-reviewer-access", "claim-subscription"]:
+            rr = requests.post(BASE + "/functions/v1/" + fn, headers=h, json={}, timeout=25)
+            print(fn, rr.status_code, rr.text[:300], flush=True)
 
     pr = requests.get(BASE + "/rest/v1/profiles", headers=h, params={"id": "eq." + uid, "select": "*"}, timeout=20)
     print("profile1", pr.status_code, pr.text[:600], flush=True)
@@ -42,9 +65,8 @@ def main():
     model = os.environ.get("MODEL", "seedance25")
     duration = int(os.environ.get("DURATION", "4"))
     resolution = os.environ.get("RESOLUTION", "480p")
-    credits = int(os.environ.get("CREDITS", "44"))
-    mode = os.environ.get("MODE", "template")
-    async_mode = os.environ.get("ASYNC", "0") == "1"
+    credits = int(os.environ.get("CREDITS", "80"))
+    mode = os.environ.get("MODE", "text")
     prompt = os.environ.get("PROMPT", "A red fox running through snowy pine forest at golden sunrise, cinematic")
     extra = json.loads(os.environ.get("EXTRA", "{}") or "{}")
 
@@ -74,7 +96,7 @@ def main():
     body.update(extra)
     print("BODY", json.dumps(body), flush=True)
     gr = requests.post(BASE + "/functions/v1/generate-video", headers=h, json=body, timeout=60)
-    print("gen", gr.status_code, gr.text[:1200], flush=True)
+    print("gen", gr.status_code, gr.text[:1500], flush=True)
     try:
         gid = gr.json().get("generationId")
     except Exception:
@@ -91,7 +113,7 @@ def main():
             print("poll", p.status_code, json.dumps(pj)[:500], flush=True)
             if pj.get("status") in ("completed", "failed", "error"):
                 break
-        print("PROFILE_FINAL", requests.get(BASE + "/rest/v1/profiles", headers=h, params={"id": "eq." + uid, "select": "*"}, timeout=20).text[:600], flush=True)
+    print("profile_final", requests.get(BASE + "/rest/v1/profiles", headers=h, params={"id": "eq." + uid, "select": "*"}, timeout=20).text[:600], flush=True)
 
 
 if __name__ == "__main__":

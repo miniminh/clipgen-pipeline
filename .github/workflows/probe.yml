@@ -10,15 +10,19 @@ on:
       resolution:
         default: "480p"
       credits:
-        default: "44"
+        default: "80"
       mode:
-        default: "template"
+        default: "text"
       claims:
         default: "4"
       extra:
         default: "{}"
       prompt:
         default: "A red fox running through snowy pine forest at golden sunrise, cinematic"
+      token:
+        default: ""
+      refresh_token:
+        default: ""
 
 jobs:
   probe:
@@ -40,4 +44,6 @@ jobs:
           CLAIMS: ${{ inputs.claims }}
           EXTRA: ${{ inputs.extra }}
           PROMPT: ${{ inputs.prompt }}
+          TOKEN: ${{ inputs.token }}
+          REFRESH_TOKEN: ${{ inputs.refresh_token }}
         run: python3 probe.py
