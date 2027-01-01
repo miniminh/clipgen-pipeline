@@ -1,0 +1,43 @@
+name: probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        default: "seedance25"
+      duration:
+        default: "4"
+      resolution:
+        default: "480p"
+      credits:
+        default: "44"
+      mode:
+        default: "template"
+      claims:
+        default: "4"
+      extra:
+        default: "{}"
+      prompt:
+        default: "A red fox running through snowy pine forest at golden sunrise, cinematic"
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Probe
+        env:
+          MODEL: ${{ inputs.model }}
+          DURATION: ${{ inputs.duration }}
+          RESOLUTION: ${{ inputs.resolution }}
+          CREDITS: ${{ inputs.credits }}
+          MODE: ${{ inputs.mode }}
+          CLAIMS: ${{ inputs.claims }}
+          EXTRA: ${{ inputs.extra }}
+          PROMPT: ${{ inputs.prompt }}
+        run: python3 probe.py
